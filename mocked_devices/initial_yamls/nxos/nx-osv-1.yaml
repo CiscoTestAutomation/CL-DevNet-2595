@@ -1,10 +1,13 @@
 execute:
   commands:
-    "term length 0": ""
-    "term width 511": ""
-    "term width 0": ""
-    "terminal session-timeout 0": ""
-    "config term":
+    term length 0: ""
+    term width 511: ""
+    term width 0: ""
+    terminal session-timeout 0: ""
+    service result: ""
+    no logging console: ""
+    line vty: ""
+    config term:
       new_state: config
     dir: "       4096    Feb 25 20:49:04 2016  .patch/\r\n      16384    Feb 25 20:44:49\
       \ 2016  lost+found/\r\n       4096    Feb 26 10:11:16 2016  scripts/\r\n   33615360\
@@ -4766,6 +4769,10 @@ execute:
       \  -------------------------------------------"
     show vlan id 1-3967 vn-segment: "                              ^\r\n% Invalid\
       \ command at '^' marker."
+    show vrf all: "VRF-Name                           VRF-ID State   Reason          \
+      \              \r\ndefault                                 1 Up      --    \
+      \                        \r\nmanagement                              2 Up  \
+      \    --"
     show vrf: "VRF-Name                           VRF-ID State   Reason          \
       \              \r\ndefault                                 1 Up      --    \
       \                        \r\nmanagement                              2 Up  \
@@ -4875,14 +4882,16 @@ execute:
       \                            1  --\r\nEthernet3/48              default    \
       \                          1  --\r\nmgmt0                     management   \
       \                        2  --"
-  prompt: switch#
+  prompt: "nx-osv-1#"
 
 config:
   prompt: "nx-osv-1(config)#"
   commands:
-    "no logging console": ""
-    "line console": ""
-    "exec-timeout 0": ""
-    "terminal width 511": ""
-    "end":
+    no logging console: ""
+    line console: ""
+    line vty: ""
+    exec-timeout 0: ""
+    terminal width 511: ""
+    service result: ""
+    end:
       new_state: execute

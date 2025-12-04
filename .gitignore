@@ -111,3 +111,11 @@ pts.json
 
 # diff files
 diff_*
+
+# labs created by workshop
+disaster/
+learnt/
+diff/
+initial_output/
+current_output/
+parser_diff/
