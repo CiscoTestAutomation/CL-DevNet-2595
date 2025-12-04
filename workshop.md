@@ -148,12 +148,12 @@ disastrous state, under the `disaster` folder.
 Now, perform a diff of the states before and after disaster occurance.
 
 ```bash
-pyats diff learnt disaster
+pyats diff learnt disaster --output diff
 ```
 
 You can clearly see that the OSPF and interface operational state has changed.
 
-With an editor, open the two files:
+With an editor, open the two files under `diff` folder:
 
 * `diff_interface_nxos_nx-osv-1_ops.txt`
 * `diff_ospf_nxos_nx-osv-1_ops.txt`

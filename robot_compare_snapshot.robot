@@ -3,8 +3,8 @@
 
 *** Settings ***
 # Importing test libraries, resource files and variable files.
-Library        genie.libs.robot.GenieRobot
 Library        pyats.robot.pyATSRobot
+Library        genie.libs.robot.GenieRobot
 
 
 *** Variables ***
@@ -23,7 +23,7 @@ Connect
     connect to device "csr1000v-1"
 
 Profile the devices
-    Profile the system for "bgp;config;interface;platform;ospf;arp;vrf;vlan" on devices "nx-osv-1;csr1000v-1" as "./new_snapshot"
+    Profile the system for "bgp;config;interface;platform;ospf;arp;vrf;vlan" on devices "nx-osv-1;csr1000v-1" as "./disaster_snapshot/snap"
 
 Compare snapshots
-    Compare profile "./good_snapshot" with "./new_snapshot" on devices "nx-osv-1;csr1000v-1"
+    Compare profile "./good_snapshot/snap" with "./disaster_snapshot/snap" on devices "nx-osv-1;csr1000v-1"

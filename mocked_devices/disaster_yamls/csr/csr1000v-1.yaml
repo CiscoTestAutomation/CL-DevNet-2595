@@ -1,11 +1,13 @@
 execute:
   commands:
-    "config term":
+    config term:
       new_state: config
-    "term length 0": ""
-    "term width 511": ""
-    "term width 0": ""
-    "terminal session-timeout 0": ""
+    term length 0: ""
+    term width 511: ""
+    term width 0: ""
+    terminal session-timeout 0: ""
+    service result: ""
+    no logging console: ""
     dir: "Directory of bootflash:/\r\n\r\n   11  drwx            16384  Jul 18 2018\
       \ 07:49:17 +00:00  lost+found\r\n325121  drwx             4096  Jan 18 2019\
       \ 20:42:46 +00:00  .installer\r\n   12  -rw-        392479704  Jul 18 2018 07:50:04\
@@ -283,8 +285,8 @@ execute:
       \n\r\n% dampening not enabled for base\r\n\r\nFor address family: MVPNv4 Unicast\r\
       \n\r\n% dampening not enabled for base\r\n\r\nFor address family: MVPNv6 Unicast\r\
       \n\r\n% dampening not enabled for base"
-    'show ip bgp template peer-policy ': No templates configured
-    'show ip bgp template peer-session ': No templates configured
+    show ip bgp template peer-policy: No templates configured
+    show ip bgp template peer-session: No templates configured
     show ip igmp groups detail: "\r\nFlags: L - Local, U - User, SG - Static Group,\
       \ VG - Virtual Group,\r\n       SS - Static Source, VS - Virtual Source,\r\n\
       \       Ac - Group accounted towards access control limit"
@@ -848,16 +850,18 @@ execute:
       \ hard disk at bootflash:.\r\n0K bytes of WebUI ODM Files at webui:.\r\n\r\n\
       Configuration register is 0x2102"
     show vlan: "show vlan\r\n% Incomplete command."
+    show version | include operating mode: ""
     show vrf detail: ''
     show vrf detail | inc \(VRF: ''
-  prompt: switch#
+  prompt: "csr1000v-1#"
 
 config:
   prompt: "csr1000v-1(config)#"
   commands:
-    "no logging console": ""
-    "line console 0": ""
-    "exec-timeout 0": ""
-    "terminal width 511": ""
-    "end":
+    no logging console: ""
+    line console 0: ""
+    line vty 0 4: ""
+    exec-timeout 0: ""
+    terminal width 511: ""
+    end:
       new_state: execute
